@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Bakr | Премиум Барбершоп</title>
+    <meta name="description" content="Мужская парикмахерская премиум-класса в Ташкенте. Стрижки, уход за бородой.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✂️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { 
+            --primary: #d4af37; 
+            --primary-dark: #b8941f; 
+            --secondary: #0a0a0a; 
+            --light: #f5f5f5; 
+            --dark: #1a1a1a; 
+            --gray: #2a2a2a; 
+            --light-gray: #444; 
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            --shadow: 0 20px 40px rgba(0, 0, 0, 0.15); 
+            --radius: 12px; 
+        }
+        
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        html { 
+            scroll-behavior: smooth; 
+            scroll-padding-top: 80px; 
+        }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            color: var(--light); 
+            background-color: var(--secondary); 
+            overflow-x: hidden; 
+            line-height: 1.6; 
+        }
+        
+        h1, h2, h3, h4, h5 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 700; 
+            line-height: 1.2; 
+        }
+        
+        .container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            padding: 0 20px; 
+        }
+        
+        section { 
+            padding: 120px 0; 
+        }
+        
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 60px; 
+            position: relative; 
+        }
+        
+        .section-title h2 { 
+            font-size: 3.5rem; 
+            display: inline-block; 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .section-title .title-bg { 
+            position: absolute; 
+            font-size: 5rem; 
+            font-weight: 800; 
+            opacity: 0.05; 
+            color: var(--primary); 
+            top: -30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            white-space: nowrap; 
+            z-index: 1; 
+        }
+        
+        .section-title p { 
+            font-size: 1.1rem; 
+            color: #aaa; 
+            max-width: 600px; 
+            margin: 20px auto 0; 
+        }
+        
+        .btn { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            background-color: var(--primary); 
+            color: var(--secondary); 
+            padding: 16px 32px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            transition: var(--transition); 
+            border: none; 
+            cursor: pointer; 
+            position: relative; 
+            overflow: hidden; 
+            z-index: 1; 
+        }
+        
+        .btn:before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 0; 
+            height: 100%; 
+            background-color: var(--primary-dark); 
+            transition: var(--transition); 
+            z-index: -1; 
+        }
+        
+        .btn:hover:before { 
+            width: 100%; 
+        }
+        
+        .btn:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow); 
+        }
+        
+        .btn-outline { 
+            background-color: transparent; 
+            border: 2px solid var(--primary); 
+            color: var(--primary); 
+        }
+        
+        .btn-outline:before { 
+            background-color: var(--primary); 
+        }
+        
+        .btn-outline:hover { 
+            color: var(--secondary); 
+        }
+        
+        #preloader { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: var(--secondary); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 9999; 
+            transition: opacity 0.5s ease; 
+        }
+        
+        .loader { 
+            width: 80px; 
+            height: 80px; 
+            border: 5px solid rgba(212, 175, 55, 0.2); 
+            border-top-color: var(--primary); 
+            border-radius: 50%; 
+            animation: spin 1s linear infinite; 
+        }
+        
+        @keyframes spin { 
+            to { transform: rotate(360deg); } 
+        }
+        
+        header { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            z-index: 1000; 
+            padding: 20px 0; 
+            transition: var(--transition); 
+        }
+        
+        header.scrolled { 
+            background-color: rgba(10, 10, 10, 0.95); 
+            backdrop-filter: blur(10px); 
+            padding: 15px 0; 
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); 
+        }
+        
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .logo { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.2rem; 
+            font-weight: 700; 
+            color: var(--light); 
+            text-decoration: none; 
+            position: relative; 
+            z-index: 2; 
+        }
+        
+        .logo span { 
+            color: var(--primary); 
+        }
+        
+        .logo:after { 
+            content: ''; 
+            position: absolute; 
+            bottom: 5px; 
+            left: 0; 
+            width: 100%; 
+            height: 3px; 
+            background-color: var(--primary); 
+            transform: scaleX(0); 
+            transform-origin: right; 
+            transition: transform 0.5s ease; 
+        }
+        
+        .logo:hover:after { 
+            transform: scaleX(1); 
+            transform-origin: left; 
+        }
+        
+        .nav-links { 
+            display: flex; 
+            gap: 40px; 
+        }
+        
+        .nav-links a { 
+            color: var(--light); 
+            text-decoration: none; 
+            font-weight: 500; 
+            font-size: 0.95rem; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            position: relative; 
+            padding: 5px 0; 
+        }
+        
+        .nav-links a:after { 
+            content: ''; 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 0; 
+            height: 2px; 
+            background-color: var(--primary); 
+            transition: var(--transition); 
+        }
+        
+        .nav-links a:hover:after, 
+        .nav-links a.active:after { 
+            width: 100%; 
+        }
+        
+        .nav-actions { 
+            display: flex; 
+            align-items: center; 
+            gap: 20px; 
+        }
+        
+        .social-header { 
+            display: flex; 
+            gap: 15px; 
+        }
+        
+        .social-header a { 
+            color: var(--light); 
+            font-size: 1.1rem; 
+            transition: var(--transition); 
+        }
+        
+        .social-header a:hover { 
+            color: var(--primary); 
+            transform: translateY(-3px); 
+        }
+        
+        .mobile-menu-btn { 
+            display: none; 
+            background: none; 
+            border: none; 
+            color: var(--light); 
+            font-size: 1.5rem; 
+            cursor: pointer; 
+        }
+        
+        .hero { 
+            padding: 200px 0 150px; 
+            position: relative; 
+            overflow: hidden; 
+            background: linear-gradient(135deg, rgba(10, 10, 10, 0.9) 0%, rgba(26, 26, 26, 0.8) 100%); 
+        }
+        
+        .hero-bg { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            z-index: -1; 
+            opacity: 0.4; 
+        }
+        
+        .hero-bg img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
+        
+        .hero-content { 
+            max-width: 800px; 
+        }
+        
+        .hero-subtitle { 
+            color: var(--primary); 
+            font-size: 1.2rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 20px; 
+            display: block; 
+        }
+        
+        .hero-title { 
+            font-size: 5rem; 
+            margin-bottom: 25px; 
+            line-height: 1.1; 
+        }
+        
+        .hero-text { 
+            font-size: 1.2rem; 
+            color: #ccc; 
+            margin-bottom: 40px; 
+            max-width: 600px; 
+        }
+        
+        .hero-btns { 
+            display: flex; 
+            gap: 20px; 
+            flex-wrap: wrap; 
+        }
+        
+        .about { 
+            background-color: var(--dark); 
+        }
+        
+        .about-content { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+            align-items: center; 
+        }
+        
+        .about-img { 
+            position: relative; 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+        }
+        
+        .about-img img { 
+            width: 100%; 
+            height: auto; 
+            display: block; 
+            transition: transform 1s ease; 
+        }
+        
+        .about-img:hover img { 
+            transform: scale(1.05); 
+        }
+        
+        .about-img:before { 
+            content: ''; 
+            position: absolute; 
+            top: 20px; 
+            left: 20px; 
+            right: -20px; 
+            bottom: -20px; 
+            border: 2px solid var(--primary); 
+            border-radius: var(--radius); 
+            z-index: -1; 
+        }
+        
+        .about-text h3 { 
+            font-size: 2.5rem; 
+            margin-bottom: 25px; 
+        }
+        
+        .about-text p { 
+            margin-bottom: 20px; 
+            color: #aaa; 
+        }
+        
+        .about-stats { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 30px; 
+            margin-top: 40px; 
+        }
+        
+        .stat-item { 
+            text-align: center; 
+        }
+        
+        .stat-number { 
+            font-size: 3rem; 
+            font-weight: 800; 
+            color: var(--primary); 
+            margin-bottom: 10px; 
+            font-family: 'Montserrat', sans-serif; 
+        }
+        
+        .stat-text { 
+            color: #aaa; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+            font-size: 0.9rem; 
+        }
+        
+        .services { 
+            background-color: var(--secondary); 
+        }
+        
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+            gap: 30px; 
+        }
+        
+        .service-card { 
+            background-color: var(--dark); 
+            border-radius: var(--radius); 
+            padding: 40px; 
+            transition: var(--transition); 
+            position: relative; 
+            overflow: hidden; 
+            border: 1px solid var(--gray); 
+        }
+        
+        .service-card:hover { 
+            transform: translateY(-15px); 
+            border-color: var(--primary); 
+            box-shadow: var(--shadow); 
+        }
+        
+        .service-icon { 
+            width: 70px; 
+            height: 70px; 
+            background-color: rgba(212, 175, 55, 0.1); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-bottom: 25px; 
+            font-size: 1.8rem; 
+            color: var(--primary); 
+        }
+        
+        .service-card h3 { 
+            font-size: 1.5rem; 
+            margin-bottom: 15px; 
+        }
+        
+        .service-card p { 
+            color: #aaa; 
+            margin-bottom: 20px; 
+        }
+        
+        .service-price { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            margin-top: 15px; 
+        }
+        
+        .portfolio { 
+            background-color: var(--dark); 
+        }
+        
+        .portfolio-filter { 
+            display: flex; 
+            justify-content: center; 
+            gap: 10px; 
+            margin-bottom: 50px; 
+            flex-wrap: wrap; 
+        }
+        
+        .filter-btn { 
+            background-color: transparent; 
+            border: 1px solid var(--light-gray); 
+            color: var(--light); 
+            padding: 10px 25px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: var(--transition); 
+            text-transform: uppercase; 
+            font-weight: 500; 
+            letter-spacing: 1px; 
+            font-size: 0.9rem; 
+        }
+        
+        .filter-btn:hover, 
+        .filter-btn.active { 
+            background-color: var(--primary); 
+            border-color: var(--primary); 
+            color: var(--secondary); 
+        }
+        
+        .portfolio-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 20px; 
+        }
+        
+        .portfolio-item { 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            position: relative; 
+            height: 300px; 
+            cursor: pointer; 
+            background-color: var(--gray); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .portfolio-item .placeholder { 
+            font-size: 3rem; 
+            color: var(--primary); 
+            opacity: 0.5; 
+        }
+        
+        .portfolio-overlay { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(to bottom, transparent, rgba(10, 10, 10, 0.9)); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: flex-end; 
+            padding: 25px; 
+            opacity: 0; 
+            transition: var(--transition); 
+        }
+        
+        .portfolio-item:hover .portfolio-overlay { 
+            opacity: 1; 
+        }
+        
+        .portfolio-overlay h3 { 
+            font-size: 1.3rem; 
+            margin-bottom: 10px; 
+            transform: translateY(20px); 
+            transition: transform 0.5s ease; 
+        }
+        
+        .portfolio-item:hover .portfolio-overlay h3 { 
+            transform: translateY(0); 
+        }
+        
+        .portfolio-overlay p { 
+            color: var(--primary); 
+            font-weight: 500; 
+            transform: translateY(20px); 
+            transition: transform 0.5s ease 0.1s; 
+        }
+        
+        .portfolio-item:hover .portfolio-overlay p { 
+            transform: translateY(0); 
+        }
+        
+        .contact { 
+            background-color: var(--secondary); 
+        }
+        
+        .contact-container { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 80px; 
+        }
+        
+        .contact-info h3 { 
+            font-size: 2.5rem; 
+            margin-bottom: 25px; 
+        }
+        
+        .contact-details { 
+            margin-top: 40px; 
+        }
+        
+        .contact-item { 
+            display: flex; 
+            align-items: flex-start; 
+            margin-bottom: 30px; 
+        }
+        
+        .contact-icon { 
+            min-width: 60px; 
+            height: 60px; 
+            background-color: var(--dark); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            margin-right: 20px; 
+            color: var(--primary); 
+            font-size: 1.5rem; 
+            transition: var(--transition); 
+        }
+        
+        .contact-item:hover .contact-icon { 
+            background-color: var(--primary); 
+            color: var(--secondary); 
+        }
+        
+        .contact-text h4 { 
+            margin-bottom: 8px; 
+            font-size: 1.2rem; 
+        }
+        
+        .contact-text p { 
+            color: #aaa; 
+        }
+        
+        .contact-form { 
+            background-color: var(--dark); 
+            padding: 50px; 
+            border-radius: var(--radius); 
+            box-shadow: var(--shadow); 
+        }
+        
+        .form-group { 
+            margin-bottom: 25px; 
+        }
+        
+        .form-group label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 500; 
+            color: #ccc; 
+        }
+        
+        .form-control { 
+            width: 100%; 
+            padding: 15px 20px; 
+            background-color: var(--gray); 
+            border: 1px solid var(--light-gray); 
+            border-radius: var(--radius); 
+            color: var(--light); 
+            font-family: 'Montserrat', sans-serif; 
+            font-size: 1rem; 
+            transition: var(--transition); 
+        }
+        
+        .form-control:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2); 
+        }
+        
+        .map-container { 
+            margin-top: 50px; 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+            box-shadow: var(--shadow); 
+            height: 400px; 
+        }
+        
+        .map-container iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+        }
+        
+        footer { 
+            background-color: var(--dark); 
+            padding: 80px 0 30px; 
+            position: relative; 
+        }
+        
+        .footer-content { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 50px; 
+            margin-bottom: 60px; 
+        }
+        
+        .footer-logo { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.5rem; 
+            font-weight: 700; 
+            margin-bottom: 20px; 
+        }
+        
+        .footer-logo span { 
+            color: var(--primary); 
+        }
+        
+        .footer-about p { 
+            color: #aaa; 
+            margin-bottom: 25px; 
+        }
+        
+        .social-footer { 
+            display: flex; 
+            gap: 15px; 
+        }
+        
+        .social-link { 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            width: 45px; 
+            height: 45px; 
+            background-color: var(--gray); 
+            border-radius: 50%; 
+            color: var(--light); 
+            font-size: 1.2rem; 
+            transition: var(--transition); 
+        }
+        
+        .social-link:hover { 
+            background-color: var(--primary); 
+            color: var(--secondary); 
+            transform: translateY(-5px); 
+        }
+        
+        .footer-links h4, 
+        .footer-hours h4 { 
+            font-size: 1.3rem; 
+            margin-bottom: 25px; 
+            position: relative; 
+            padding-bottom: 10px; 
+        }
+        
+        .footer-links h4:after, 
+        .footer-hours h4:after { 
+            content: ''; 
+            position: absolute; 
+            bottom: 0; 
+            left: 0; 
+            width: 50px; 
+            height: 2px; 
+            background-color: var(--primary); 
+        }
+        
+        .footer-links ul { 
+            list-style: none; 
+        }
+        
+        .footer-links li { 
+            margin-bottom: 12px; 
+        }
+        
+        .footer-links a { 
+            color: #aaa; 
+            text-decoration: none; 
+            transition: var(--transition); 
+            display: inline-block; 
+        }
+        
+        .footer-links a:hover { 
+            color: var(--primary); 
+            transform: translateX(5px); 
+        }
+        
+        .footer-hours p { 
+            color: #aaa; 
+            margin-bottom: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+        }
+        
+        .footer-hours span { 
+            color: var(--light); 
+        }
+        
+        .footer-bottom { 
+            text-align: center; 
+            padding-top: 30px; 
+            border-top: 1px solid var(--gray); 
+            color: #777; 
+            font-size: 0.9rem; 
+        }
+        
+        .modal { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(0, 0, 0, 0.9); 
+            z-index: 2000; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+        }
+        
+        .modal-content { 
+            max-width: 900px; 
+            width: 100%; 
+            position: relative; 
+            background-color: var(--dark); 
+            border-radius: var(--radius); 
+            overflow: hidden; 
+        }
+        
+        .modal-close { 
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            background-color: transparent; 
+            border: none; 
+            color: var(--light); 
+            font-size: 2rem; 
+            cursor: pointer; 
+            z-index: 10; 
+            transition: var(--transition); 
+        }
+        
+        .modal-close:hover { 
+            color: var(--primary); 
+            transform: rotate(90deg); 
+        }
+        
+        .modal-body { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+        }
+        
+        .modal-img { 
+            height: 100%; 
+            background-color: var(--gray); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+        
+        .modal-img i { 
+            font-size: 5rem; 
+            color: var(--primary); 
+            opacity: 0.3; 
+        }
+        
+        .modal-info { 
+            padding: 40px; 
+        }
+        
+        .modal-info h3 { 
+            font-size: 2rem; 
+            margin-bottom: 20px; 
+        }
+        
+        .modal-info p { 
+            color: #aaa; 
+            margin-bottom: 20px; 
+        }
+        
+        .modal-price { 
+            font-size: 1.8rem; 
+            font-weight: 700; 
+            color: var(--primary); 
+            margin: 30px 0; 
+        }
+        
+        @media (max-width: 1200px) { 
+            .hero-title { font-size: 4rem; } 
+            .section-title h2 { font-size: 3rem; } 
+            .section-title .title-bg { font-size: 4rem; } 
+        }
+        
+        @media (max-width: 992px) { 
+            .nav-links { 
+                position: fixed; 
+                top: 0; 
+                right: -100%; 
+                width: 300px; 
+                height: 100vh; 
+                background-color: var(--dark); 
+                flex-direction: column; 
+                padding: 100px 40px 40px; 
+                transition: var(--transition); 
+                z-index: 999; 
+                box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2); 
+            } 
+            
+            .nav-links.active { 
+                right: 0; 
+            } 
+            
+            .mobile-menu-btn { 
+                display: block; 
+                z-index: 1000; 
+            } 
+            
+            .hero { 
+                padding: 160px 0 120px; 
+            } 
+            
+            .about-content, 
+            .contact-container, 
+            .modal-body { 
+                grid-template-columns: 1fr; 
+            } 
+            
+            .about-img { 
+                order: 2; 
+            } 
+            
+            .services-grid { 
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            } 
+        }
+        
+        @media (max-width: 768px) { 
+            .hero-title { font-size: 3rem; } 
+            .section-title h2 { font-size: 2.5rem; } 
+            .section-title .title-bg { font-size: 3rem; top: -20px; } 
+            .hero-btns { flex-direction: column; align-items: flex-start; } 
+            .btn { width: 100%; max-width: 300px; } 
+            .portfolio-grid { grid-template-columns: 1fr; } 
+            .contact-form { padding: 30px; } 
+        }
+        
+        @media (max-width: 576px) { 
+            section { padding: 80px 0; } 
+            .hero-title { font-size: 2.5rem; } 
+            .section-title h2 { font-size: 2rem; } 
+            .about-stats { grid-template-columns: 1fr; } 
+            .services-grid { grid-template-columns: 1fr; } 
+        }
+        
+        .fade-in { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            transition: opacity 0.8s ease, transform 0.8s ease; 
+        }
+        
+        .fade-in.visible { 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+    </style>
+</head>
+<body>
+    <div id="preloader">
+        <div class="loader"></div>
+    </div>
+    
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Abu <span>Bakr</span></a>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="active">Главная</a>
+                    <a href="#about">О нас</a>
+                    <a href="#services">Услуги</a>
+                    <a href="#portfolio">Работы</a>
+                    <a href="#contact">Контакты</a>
+                </div>
+                <div class="nav-actions">
+                    <div class="social-header">
+                        <a href="https://t.me/makhmudov1313" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://www.instagram.com/_abu_bakr_s_?igsh=MTg3cm5qMHgyZmYzMQ==" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Barbershop Interior" loading="lazy">
+        </div>
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-subtitle">Премиум Барбершоп</span>
+                <h1 class="hero-title">Искусство <br>Мужского Стиля</h1>
+                <p class="hero-text">Место, где создается характер. Традиции барберинга, современные техники и индивидуальный подход к каждому клиенту.</p>
+                <div class="hero-btns">
+                    <a href="tel:+998971771764" class="btn">
+                        <i class="fas fa-phone-alt" style="margin-right: 10px;"></i> Позвонить
+                    </a>
+                    <a href="#contact" class="btn btn-outline">Записаться онлайн</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="title-bg">О НАС</div>
+                <h2>О Парикмахерской</h2>
+                <p>Современное пространство с вековыми традициями мужского стиля</p>
+            </div>
+            <div class="about-content">
+                <div class="about-img fade-in">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80" alt="Интерьер парикмахерской" loading="lazy">
+                </div>
+                <div class="about-text fade-in">
+                    <h3>Abu Bakr - это философия мужского стиля</h3>
+                    <p>Основанная в 2015 году, наша парикмахерская стала местом, где мужчины приходят не только за стрижкой, но и за атмосферой, в которой можно отдохнуть, обсудить важные темы и почувствовать себя по-настоящему ухоженным.</p>
+                    <p>Мы соединяем классические техники барберинга с современными трендами, создавая уникальный стиль для каждого клиента. Наш мастер - не просто парикмахер, а художник, который умеет подчеркнуть вашу индивидуальность.</p>
+                    <p>В работе мы используем только профессиональные инструменты и косметику премиум-класса. Каждое посещение Abu Bakr - это ритуал, который возвращает мужчине уверенность в себе.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="8">0</div>
+                            <div class="stat-text">Лет опыта</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="2500">0</div>
+                            <div class="stat-text">Довольных клиентов</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" data-count="98">0</div>
+                            <div class="stat-text">% удовлетворения</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="title-bg">УСЛУГИ</div>
+                <h2>Наши Услуги</h2>
+                <p>Полный спектр услуг для современного мужчины</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Мужская стрижка</h3>
+                    <p>Классическая или современная стрижка с учетом типа лица, структуры волос и ваших пожеланий. Включает мытье головы, массаж и укладку.</p>
+                    <div class="service-price">от 80,000 сум</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>Стрижка бороды</h3>
+                    <p>Коррекция формы, стрижка машинкой и ножницами, укладка с использованием профессиональных средств. Включает уход за кожей.</p>
+                    <div class="service-price">от 60,000 сум</div>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Комплекс "Господин"</h3>
+                    <p>Полный ритуал: стрижка + оформление бороды + уход за кожей лица. Для тех, кто ценит себя по-настоящему.</p>
+                    <div class="service-price">от 120,000 сум</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="title-bg">РАБОТЫ</div>
+                <h2>Наши Работы</h2>
+                <p>Результаты, которые говорят сами за себя</p>
+            </div>
+            <div class="portfolio-filter fade-in">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="haircut">Стрижки</button>
+                <button class="filter-btn" data-filter="beard">Борода</button>
+                <button class="filter-btn" data-filter="complex">Комплекс</button>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item fade-in" data-category="haircut" onclick="openModal(1)">
+                    <div class="placeholder"><i class="fas fa-cut"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3>Классическая стрижка</h3>
+                        <p>Мужская стрижка</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="beard" onclick="openModal(2)">
+                    <div class="placeholder"><i class="fas fa-user-tie"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3>Уход за бородой</h3>
+                        <p>Стрижка и оформление</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="complex" onclick="openModal(3)">
+                    <div class="placeholder"><i class="fas fa-spa"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3>Комплексный уход</h3>
+                        <p>Стрижка + борода</p>
+                    </div>
+                </div>
+                <div class="portfolio-item fade-in" data-category="haircut" onclick="openModal(4)">
+                    <div class="placeholder"><i class="fas fa-cut"></i></div>
+                    <div class="portfolio-overlay">
+                        <h3>Современная стрижка</h3>
+                        <p>Модельная стрижка</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <div class="title-bg">КОНТАКТЫ</div>
+                <h2>Контакты и запись</h2>
+                <p>Приходите к нам или свяжитесь для записи</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info fade-in">
+                    <h3>Посетите нашу парикмахерскую</h3>
+                    <p>Мы находимся в удобном районе Ташкента. У нас комфортная атмосфера, профессиональное оборудование и приятная музыка.</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Адрес</h4>
+                                <p>Ташкент, Узбекистан</p>
+                                <p><a href="https://www.google.com/maps?q=41.368529,69.240909&ll=41.368529,69.240909&z=16" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;">Посмотреть на карте</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Телефон</h4>
+                                <p><a href="tel:+998971771764" style="color: var(--light); text-decoration: none;">+998 97 177 17 64</a></p>
+                                <p>Ежедневно 9:00 - 20:00</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="far fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Часы работы</h4>
+                                <p>Пн-Пт: 9:00 - 20:00</p>
+                                <p>Сб-Вс: 10:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="social-footer">
+                        <a href="https://t.me/makhmudov1313" target="_blank" class="social-link" rel="noopener noreferrer">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://www.instagram.com/_abu_bakr_s_?igsh=MTg3cm5qMHgyZmYzMQ==" target="_blank" class="social-link" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="tel:+998971771764" class="social-link">
+                            <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form fade-in">
+                    <h3>Онлайн запись</h3>
+                    <form id="appointmentForm">
+                        <div class="form-group">
+                            <label for="name">Ваше имя *</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Номер телефона *</label>
+                            <input type="tel" id="phone" class="form-control" value="+998" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Дата и время *</label>
+                            <input type="datetime-local" id="date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="service">Услуга *</label>
+                            <select id="service" class="form-control" required>
+                                <option value="">Выберите услугу</option>
+                                <option value="haircut">Мужская стрижка</option>
+                                <option value="beard">Стрижка бороды</option>
+                                <option value="complex">Комплекс "Господин"</option>
+                                <option value="haircare">Уход за волосами</option>
+                                <option value="consultation">Консультация стилиста</option>
+                                <option value="skincare">Уход за кожей</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Дополнительные пожелания</label>
+                            <textarea id="message" class="form-control" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Записаться</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map-container fade-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2996.363734888459!2d69.2378783153118!3d41.311150979269014!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b9a0a33281d%3A0x9c910e1a3079d78e!2z4LCV4LCw4LCV4LCw4LCV4LCw4LCV4LCw4LCV4LCw!5e0!3m2!1sen!2s!4v1605182289424!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Abu <span>Bakr</span></div>
+                    <p>Мужская парикмахерская премиум-класса в Ташкенте. Мы создаем стиль и уверенность с 2015 года.</p>
+                    <div class="social-footer">
+                        <a href="https://t.me/makhmudov1313" target="_blank" class="social-link" rel="noopener noreferrer">
+                            <i class="fab fa-telegram-plane"></i>
+                        </a>
+                        <a href="https://www.instagram.com/_abu_bakr_s_?igsh=MTg3cm5qMHgyZmYzMQ==" target="_blank" class="social-link" rel="noopener noreferrer">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="tel:+998971771764" class="social-link">
+                            <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Быстрые ссылки</h4>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#portfolio">Работы</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-hours">
+                    <h4>Часы работы</h4>
+                    <p>Понедельник - Пятница <span>9:00 - 20:00</span></p>
+                    <p>Суббота <span>10:00 - 18:00</span></p>
+                    <p>Воскресенье <span>10:00 - 18:00</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Парикмахерская Abu Bakr. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <div class="modal" id="portfolioModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-img">
+                    <i class="fas fa-cut"></i>
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalTitle">Услуга</h3>
+                    <p id="modalDescription">Описание услуги будет здесь.</p>
+                    <div class="modal-price" id="modalPrice">от 80,000 сум</div>
+                    <a href="#contact" class="btn" onclick="closeModal()">Записаться</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Preloader
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // Update active nav link
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Portfolio filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                            item.style.transform = 'scale(1)';
+                        }, 100);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            item.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Portfolio Modal
+        const portfolioModal = document.getElementById('portfolioModal');
+
+        const portfolioData = {
+            1: {
+                title: "Классическая стрижка",
+                description: "Стрижка с учетом структуры волос и формы лица. Включает мытье головы, массаж и профессиональную укладку. Идеально для деловых встреч и повседневного стиля.",
+                price: "80,000 сум"
+            },
+            2: {
+                title: "Уход за бородой",
+                description: "Профессиональная стрижка и оформление бороды с использованием ножниц и машинки. Включает уход за кожей, смягчение и укладку бороды специальными средствами.",
+                price: "60,000 сум"
+            },
+            3: {
+                title: "Комплексный уход",
+                description: "Полный ритуал: стрижка волос, оформление бороды, уход за кожей лица. Для тех, кто ценит качество и внимание к деталям.",
+                price: "120,000 сум"
+            },
+            4: {
+                title: "Современная стрижка",
+                description: "Модельная стрижка по последним трендам. Создание уникального стиля, который подчеркнет вашу индивидуальность.",
+                price: "90,000 сум"
+            }
+        };
+
+        function openModal(id) {
+            const data = portfolioData[id];
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDescription').textContent = data.description;
+            document.getElementById('modalPrice').textContent = data.price;
+
+            portfolioModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            portfolioModal.style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // Close modal when clicking outside
+        portfolioModal.addEventListener('click', (e) => {
+            if (e.target === portfolioModal) {
+                closeModal();
+            }
+        });
+
+        // Appointment form submission
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form data
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const service = document.getElementById('service').value;
+            const message = document.getElementById('message').value;
+
+            // Create WhatsApp message
+            const servicesMap = {
+                'haircut': 'Мужская стрижка',
+                'beard': 'Стрижка бороды',
+                'complex': 'Комплекс "Господин"',
+                'haircare': 'Уход за волосами',
+                'consultation': 'Консультация стилиста',
+                'skincare': 'Уход за кожей'
+            };
+
+            const serviceName = servicesMap[service] || service;
+            const formattedDate = new Date(date).toLocaleDateString('ru-RU', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const whatsappMessage = `Здравствуйте! Хочу записаться в парикмахерскую Abu Bakr:%0A%0A👤 Имя: ${name}%0A📞 Телефон: ${phone}%0A📅 Дата: ${formattedDate}%0A✂️ Услуга: ${serviceName}%0A📝 Пожелания: ${message || 'Нет'}%0A%0AПожалуйста, подтвердите мою запись.`;
+
+            // Open WhatsApp
+            window.open(`https://wa.me/998971771764?text=${whatsappMessage}`, '_blank', 'noopener,noreferrer');
+
+            // Reset form
+            this.reset();
+            document.getElementById('phone').value = '+998';
+            
+            // Set minimum date for appointment form to today
+            const today = new Date().toISOString().slice(0, 16);
+            document.getElementById('date').min = today;
+        });
+
+        // Set minimum date for appointment form to today
+        const today = new Date().toISOString().slice(0, 16);
+        document.getElementById('date').min = today;
+
+        // Set default phone value
+        document.getElementById('phone').addEventListener('focus', function() {
+            if (this.value === '+998') {
+                this.setSelectionRange(4, 4);
+            }
+        });
+
+        // Animated counter for stats
+        function animateCounter() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounter, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Scroll animation
+        function checkScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+
+                    // Start counter animation when about section is visible
+                    if (element.closest('#about')) {
+                        animateCounter();
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
